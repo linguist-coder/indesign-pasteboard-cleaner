@@ -26,22 +26,27 @@ Work on a copy if you are not sure what is on the pasteboard. The script does no
 
 ## What counts as a pasteboard object
 
-The script goes through `doc.allPageItems` and keeps an item when both checks pass:
+The script goes through `doc.allPageItems` and keeps an item when all three checks pass:
 
 1. `item.parentPage` is `null`.
 2. The item's parent does not have a `parentPage` property. This skips items inside a group, so a group on the pasteboard counts as one object.
+3. The item's parent is not a character. This skips objects anchored in text.
 
 What we saw in our tests:
 
 - Rectangles, text frames, ellipses and groups on the pasteboard (first and second spreads) were counted and deleted.
 - Objects on the pasteboard of a parent page (master) spread were counted and deleted too.
 - A frame that overlapped the right edge of a page had that page as its `parentPage`, so it was not counted. We only tested this one case.
-- Anchored objects (in a frame on the page, and in overset text) were not counted.
+- Anchored objects were not counted: in a frame on the page, in overset text, in a frame on the pasteboard, and in a page frame when the object itself is positioned off the page. Deleting a pasteboard frame deletes the objects anchored in it.
 - A locked object and an object on a locked layer were counted, but deleting them failed. The script reports these as `Failed to delete N object(s).` and leaves them in place.
 
 ## Tested with
 
-Adobe InDesign 2026 (21.5) on Windows. Not tested on macOS.
+Adobe InDesign 2026 (21.6) and 2027 (22.0) on Windows. Not tested on macOS.
+
+## Changes
+
+- **1.0.1:** Objects anchored in text are no longer counted or deleted on their own. Version 1.0.0 counted them when they were off the page. If an object was anchored in page text but positioned off the page, choosing Yes deleted it from that text. It could also delete an object anchored in a locked pasteboard frame. If you have 1.0.0, download the script again.
 
 ## Custom scripts
 

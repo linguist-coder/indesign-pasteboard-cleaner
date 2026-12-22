@@ -13,6 +13,11 @@
         try {
             var parent = item.parent;
 
+            // An anchored object belongs to the text that holds it.
+            if (parent instanceof Character) {
+                return false;
+            }
+
             // Avoid double-counting children inside groups or other containers.
             if (parent && parent.hasOwnProperty("parentPage")) {
                 return false;
