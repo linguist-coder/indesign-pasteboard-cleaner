@@ -5,6 +5,7 @@ An ExtendScript for Adobe InDesign that counts the objects on the pasteboard of 
 - Video: https://youtu.be/py8SKEviq0Q
 - Written guide: https://www.linguist-coder.com/2026/04/scaling-multilingual-dtp-by-detecting.html
 - Claude Code on Windows: a free plugin lets Claude list the pasteboard objects of an open document (type, spread, layer, text). It does not delete them: https://www.linguist-coder.com/2026/12/claude-indesign-mcp-document-checks.html
+- Claude Code on Windows: another free plugin lists the pasteboard objects and saves a copy without the ones you choose: https://github.com/linguist-coder/indesign-pasteboard-mcp
 
 ## Install
 
